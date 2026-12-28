@@ -1,5 +1,6 @@
 import AppKit
 import MakilinCore
+import Security
 
 /// DMG'nin içinden açılan Makilin'i Uygulamalar klasörüne kurar ve oradan
 /// yeniden açar. Sürükle bırak adımında takılanlar için.
@@ -11,14 +12,23 @@ enum SelfInstaller {
         return path.hasSuffix(".app") && (path.hasPrefix("/Volumes/") || path.contains("/AppTranslocation/"))
     }()
 
-    /// Bu Mac'te kurulu, aynı ya da daha yeni Makilin. Varsa üstüne yazılmaz.
+    /// Bu Mac'te kurulu, açılabilen, aynı ya da daha yeni Makilin. Varsa üstüne yazılmaz.
     static var installed: URL? {
         guard let id = Bundle.main.bundleIdentifier, let mine = version(Bundle.main) else { return nil }
         let folders = [URL(fileURLWithPath: "/Applications"), FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications")]
         return folders.map { $0.appendingPathComponent("Makilin.app") }.first { url in
             guard let bundle = Bundle(url: url), bundle.bundleIdentifier == id, let theirs = version(bundle) else { return false }
-            return theirs.compare(mine, options: .numeric) != .orderedAscending
+            return theirs.compare(mine, options: .numeric) != .orderedAscending && canOpen(url)
         }
+    }
+
+    /// İnternetten inip Uygulamalar'a sürüklenen kopyayı macOS "hasarlı" deyip
+    /// açmayabilir. O kopya kurulu sayılırsa kurulum hep açılmayan programa gider.
+    private static func canOpen(_ app: URL) -> Bool {
+        guard getxattr(app.path, "com.apple.quarantine", nil, 0, 0, 0) < 0 else { return false }
+        var code: SecStaticCode?
+        guard SecStaticCodeCreateWithPath(app as CFURL, [], &code) == errSecSuccess, let code else { return false }
+        return SecStaticCodeCheckValidity(code, SecCSFlags(rawValue: kSecCSStrictValidate), nil) == errSecSuccess
     }
 
     /// Derleme tarihi (yılaygünsaatdakika), sıralanabilir.

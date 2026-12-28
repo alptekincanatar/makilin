@@ -1,13 +1,26 @@
 Makilin'i açmak
 
 1. Makilin simgesine çift tıkla.
-2. Mac, Makilin'i açmadığını söylerse "Bitti"ye
-   (eski Mac'lerde "Vazgeç"e) bas.
+2. Mac açmazsa "Bitti"ye (eski Mac'lerde "Vazgeç"e) bas.
    "Çöp Sepeti'ne Taşı"ya basma.
 3. Sol üstteki elma simgesinden Sistem Ayarları'nı aç.
 4. Gizlilik ve Güvenlik sayfasına gir, en alta in.
 5. Makilin'in yanındaki "Yine de Aç"a bas. Mac şifreni sorabilir.
-6. Mac bir kez daha "Makilin açılsın mı?" diye sorarsa bu sefer
-   "Yine de Aç"a (eski Mac'lerde "Aç"a) bas.
+6. Mac bir kez daha sorarsa yine "Yine de Aç"a
+   (eski Mac'lerde "Aç"a) bas.
 
 Bunu yalnızca bir kez yapacaksın.
+
+
+"Yine de Aç" çıkmıyorsa ya da Mac "bozuk", "hasarlı" derse
+
+Yeni Mac'ler, internetten gelen ve Apple onayı olmayan programı
+hiç açmıyor. Program bozuk değil, dosyayı başka yoldan almak yeter:
+
+1. Bu dosyayı ve Uygulamalar klasöründeki Makilin'i sil.
+2. Makilin.dmg dosyasını USB bellekle ya da ofisteki ortak
+   klasörden al. WhatsApp, AirDrop ya da internetten alma.
+3. Masaüstüne kopyala, aç ve Makilin simgesine çift tıkla.
+
+Programın içindeki "exec" yazan dosyaya tıklama. O dosya tek
+başına çalışmaz.

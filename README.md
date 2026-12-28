@@ -12,7 +12,7 @@ _Ekran görüntüleri örnek verilerle oluşturuldu. Açılabilecek alan Mac’i
 
 ## İlk temizlik
 
-1. DMG dosyasını açın ve Makilin’i Uygulamalar klasörüne kopyalayın.
+1. DMG dosyasını açın ve Makilin simgesine çift tıklayarak kurulumu başlatın.
 2. **Temizlik** ekranında taramayı başlatın. Kategorileri açıp hangi uygulamanın ne kadar yer kapladığını inceleyin.
 3. Saklamak istediğiniz öğelerin seçimini kaldırın. **Temizle** düğmesine basmadan önce toplam boyutu ve Çöp Sepeti seçimini kontrol edin.
 
@@ -42,7 +42,7 @@ Makilin, önbellek temizliğinde [katalogdaki](Sources/MakilinCore/Catalog.swift
 shasum -a 256 ~/Downloads/Makilin.dmg
 ```
 
-1.0 için beklenen SHA-256 değeri `78616896fe5362c2360effda0e26af0b344b48bf87c2d186c933e8ce8a7564e4`.
+1.0 (derleme 202612281514) için beklenen SHA-256 değeri `84fa4f95efc4fda30db659ecefccd1130e5b2f90da56beba83e1de313e24ff0c`.
 
 ## Kaynaktan derleme
 
@@ -55,6 +55,6 @@ scripts/test.sh
 swift run Makilin
 ```
 
-Universal uygulama ve disk imajı üretmek için `scripts/build.sh` çalıştırın. Çıktılar `dist/` klasörüne yazılır. [MakilinCore](Sources/MakilinCore) tarama ve silme işlemlerini, [Makilin](Sources/Makilin) SwiftUI arayüzünü içerir.
+Universal uygulama ve disk imajı üretmek için `scripts/build.sh` çalıştırın. Dağıtım paketi `dist/Makilin.dmg` konumuna yazılır. Uygulama `.build/Makilin.app` içinde kalır. [MakilinCore](Sources/MakilinCore) tarama ve silme işlemlerini, [Makilin](Sources/Makilin) SwiftUI arayüzünü içerir.
 
 [Hata bildirirken](https://github.com/alptekincanatar/makilin/issues) macOS sürümünü ve sorunu tekrarlama adımlarını paylaşın. Ekran görüntülerinden ve günlüklerden kişisel dosya yollarını çıkarın.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makilin.app ve Makilin.dmg üretir: dist/
+# Dağıtılacak tek dosyayı üretir: dist/Makilin.dmg
 #
 #   scripts/build.sh                      imzasız (yalnızca deneme ve ofis içi)
 #   SIGN_ID="Developer ID Application: …" NOTARY_PROFILE=makilin scripts/build.sh
@@ -10,13 +10,15 @@ cd "$(dirname "$0")/.."
 VERSION="${VERSION:-1.0}"
 BUILD="$(date +%Y%m%d%H%M)"
 SIGN_ID="${SIGN_ID:--}"
-APP="dist/Makilin.app"
+# Program dist/ içinde durmaz: .app aslında bir klasördür, tek başına
+# gönderilirse yolda bozulabilir ve macOS "hasarlı" der.
+APP=".build/Makilin.app"
 DMG="dist/Makilin.dmg"
 
 # Onay adımı en sonda; eksik bilgi baştan söylensin.
 [ "$SIGN_ID" = "-" ] || : "${NOTARY_PROFILE:?NOTARY_PROFILE gerekli (README: Kurulum dosyası üretmek)}"
 
-mkdir -p .build
+mkdir -p .build dist
 # Apple çipli ve Intel Mac'ler için ayrı ayrı derlenip birleştirilir.
 pids=()
 for arch in arm64 x86_64; do
@@ -25,7 +27,7 @@ for arch in arm64 x86_64; do
 done
 for pid in "${pids[@]}"; do wait "$pid" || { cat .build/release-*.log; exit 1; }; done
 
-rm -rf "$APP" "$DMG"
+rm -rf "$APP" "$DMG" dist/Makilin.app
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 lipo -create -output "$APP/Contents/MacOS/Makilin" .build/release-{arm64,x86_64}/release/Makilin
 strip -Sx "$APP/Contents/MacOS/Makilin" 2>/dev/null
@@ -42,7 +44,7 @@ codesign --verify --strict "$APP"
 
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-cp -R "$APP" "$stage/"
+ditto "$APP" "$stage/Makilin.app"
 ln -s /Applications "$stage/Uygulamalar"
 # Onaysız sürümü macOS ilk açılışta durdurur; ne yapılacağı yanında dursun.
 if [ "$SIGN_ID" = "-" ]; then
@@ -56,4 +58,4 @@ if [ "$SIGN_ID" != "-" ]; then
     xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait &&
     xcrun stapler staple "$DMG"; } || { rm -f "$DMG"; echo "Apple onayı alınamadı, DMG silindi." >&2; exit 1; }
 fi
-echo "Hazır: $APP ve $DMG ($(du -h "$DMG" | cut -f1 | tr -d ' '))"
+echo "Hazır: $DMG ($(du -h "$DMG" | cut -f1 | tr -d ' '))"

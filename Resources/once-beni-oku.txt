@@ -1,0 +1,13 @@
+Makilin'i açmak
+
+1. Makilin simgesine çift tıkla.
+2. Mac, Makilin'i açmadığını söylerse "Bitti"ye
+   (eski Mac'lerde "Vazgeç"e) bas.
+   "Çöp Sepeti'ne Taşı"ya basma.
+3. Sol üstteki elma simgesinden Sistem Ayarları'nı aç.
+4. Gizlilik ve Güvenlik sayfasına gir, en alta in.
+5. Makilin'in yanındaki "Yine de Aç"a bas. Mac şifreni sorabilir.
+6. Mac bir kez daha "Makilin açılsın mı?" diye sorarsa bu sefer
+   "Yine de Aç"a (eski Mac'lerde "Aç"a) bas.
+
+Bunu yalnızca bir kez yapacaksın.
